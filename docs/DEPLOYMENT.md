@@ -6,7 +6,7 @@ The image is built once, pushed to **GHCR**, then rolled out to **ECS Fargate** 
 
 ## Required GitHub configuration
 
-Go to **Settings → Secrets and variables → Actions** for `JUDORAVI/sre-status-page`.
+Go to **Settings → Secrets and variables → Actions** for `JUDORAVI/status-page`.
 
 ### Secrets
 
@@ -36,17 +36,17 @@ registry secret.
 ## Configure with the GitHub CLI
 
 ```bash
-gh secret set AWS_ROLE_ARN --repo JUDORAVI/sre-status-page \
+gh secret set AWS_ROLE_ARN --repo JUDORAVI/status-page \
   --body "arn:aws:iam::<ACCOUNT_ID>:role/github-actions-status-page"
 
-gh variable set AWS_REGION --repo JUDORAVI/sre-status-page --body "us-east-1"
-gh variable set ECS_CLUSTER --repo JUDORAVI/sre-status-page --body "status-page-dev"
-gh variable set ECS_SERVICE --repo JUDORAVI/sre-status-page --body "status-page-dev"
-gh variable set ECS_TASK_DEFINITION --repo JUDORAVI/sre-status-page --body "status-page-dev"
-gh variable set ECS_CONTAINER_NAME --repo JUDORAVI/sre-status-page --body "status-page"
-gh variable set EKS_CLUSTER_NAME --repo JUDORAVI/sre-status-page --body "status-page-dev"
-gh variable set K8S_NAMESPACE --repo JUDORAVI/sre-status-page --body "status-page"
-gh variable set K8S_DEPLOYMENT --repo JUDORAVI/sre-status-page --body "status-page"
+gh variable set AWS_REGION --repo JUDORAVI/status-page --body "us-east-1"
+gh variable set ECS_CLUSTER --repo JUDORAVI/status-page --body "status-page-dev"
+gh variable set ECS_SERVICE --repo JUDORAVI/status-page --body "status-page-dev"
+gh variable set ECS_TASK_DEFINITION --repo JUDORAVI/status-page --body "status-page-dev"
+gh variable set ECS_CONTAINER_NAME --repo JUDORAVI/status-page --body "status-page"
+gh variable set EKS_CLUSTER_NAME --repo JUDORAVI/status-page --body "status-page-dev"
+gh variable set K8S_NAMESPACE --repo JUDORAVI/status-page --body "status-page"
+gh variable set K8S_DEPLOYMENT --repo JUDORAVI/status-page --body "status-page"
 ```
 
 ## AWS OIDC role
@@ -67,14 +67,14 @@ gh variable set K8S_DEPLOYMENT --repo JUDORAVI/sre-status-page --body "status-pa
      cluster RBAC expects for the mapped IAM principal.
 4. Set `AWS_ROLE_ARN` to the role ARN.
 
-The reusable Terraform for this lives in the `sre-toolbox` repo under
+The reusable Terraform for this lives in the `toolbox` repo under
 `terraform/github-oidc/`.
 
 ## Run a deployment
 
 ```bash
-gh workflow run deploy.yml --repo JUDORAVI/sre-status-page -f target=ecs
-gh workflow run deploy.yml --repo JUDORAVI/sre-status-page -f target=eks
+gh workflow run deploy.yml --repo JUDORAVI/status-page -f target=ecs
+gh workflow run deploy.yml --repo JUDORAVI/status-page -f target=eks
 ```
 
 Or locally:
@@ -86,7 +86,7 @@ ECS_CLUSTER=status-page-dev \
 ECS_SERVICE=status-page-dev \
 ECS_TASK_DEFINITION=status-page-dev \
 ECS_CONTAINER_NAME=status-page \
-IMAGE=ghcr.io/JUDORAVI/sre-status-page:latest \
+IMAGE=ghcr.io/JUDORAVI/status-page:latest \
 ./scripts/deploy-ecs.sh
 
 # EKS
@@ -94,7 +94,7 @@ AWS_REGION=us-east-1 \
 EKS_CLUSTER_NAME=status-page-dev \
 K8S_NAMESPACE=status-page \
 K8S_DEPLOYMENT=status-page \
-IMAGE=ghcr.io/JUDORAVI/sre-status-page:latest \
+IMAGE=ghcr.io/JUDORAVI/status-page:latest \
 ./scripts/deploy-eks.sh
 ```
 

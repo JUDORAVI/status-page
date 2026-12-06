@@ -1,3 +1,3 @@
-module github.com/JUDORAVI/sre-status-page
+module github.com/JUDORAVI/status-page
 
 go 1.22

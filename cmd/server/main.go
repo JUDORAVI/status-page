@@ -12,7 +12,7 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/JUDORAVI/sre-status-page/internal/app"
+	"github.com/JUDORAVI/status-page/internal/app"
 )
 
 func main() {
